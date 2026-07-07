@@ -112,3 +112,4 @@ If evaluated by an interviewer, make sure to highlight:
 1. **Reset Session Isolation**: The client cannot request password changes using just the email; they must verify the OTP to flip `is_verified` inside the DB. The reset endpoint then checks if that session token has been successfully verified.
 2. **Brute Force Protection**: The `reset_codes` table tracks verification `attempts`. If an attacker tries to guess the OTP 5 times, the record is immediately wiped.
 3. **Database Security**: Indexed email lookups on the `users` table for $O(1)$ lookups, foreign key constraints cascading on deletion, and parameterized queries across all SQL calls.
+
